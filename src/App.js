@@ -1,66 +1,12 @@
-
-
-// Ye main application component hai.
-// React Router ki help se Login, User Details, Welcome aur Thank You pages connect hote hain.
-
-// import React from "react";
-// import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
-// import Login from "./pages/login";
-// import UserDetails from "./pages/UserDetails";
-// import Welcome from "./pages/welcome";
-// import ThankYou from "./pages/ThankYou";
-// import ProtectedRoute from "./components/ProtectedRoute";
-// import "./styles/App.css";
-
-// function App() {
-//   return (
-//     <BrowserRouter>
-//       <Routes>
-//         <Route path="/" element={<Login />} />
-
-//         <Route
-//           path="/user-details"
-//           element={
-//             <ProtectedRoute>
-//               <UserDetails />
-//             </ProtectedRoute>
-//           }
-//         />
-
-//         <Route
-//           path="/welcome"
-//           element={
-//             <ProtectedRoute>
-//               <Welcome />
-//             </ProtectedRoute>
-//           }
-//         />
-
-//         <Route
-//           path="/thank-you"
-//           element={
-//             <ProtectedRoute>
-//               <ThankYou />
-//             </ProtectedRoute>
-//           }
-//         />
-
-//         <Route path="*" element={<Navigate to="/" replace />} />
-//       </Routes>
-//     </BrowserRouter>
-//   );
-// }
-
-// export default App;
-
+// App ka central router: public aur login-required pages ko unke URLs se jodta hai.
+// Neeche commented-out purana implementation sirf historical example hai, active routing nahi.
 /*
-  App.js
-  Hinglish: Ye application ka main routing component hai.
+ Ye application ka main routing component hai.
   React Router se Login, Signup, User Details,
   Welcome aur Thank You pages connect kiye gaye hain.
 */
 
+// React JSX ke liye hai; router imports URL matching aur redirects handle karte hain.
 import React from "react";
 import {
   BrowserRouter,
@@ -69,6 +15,7 @@ import {
   Navigate
 } from "react-router-dom";
 
+// Ye page components apne routes par render hote hain; ProtectedRoute session check karta hai.
 import Login from "./pages/login";
 import Signup from "./pages/Signup";
 import UserDetails from "./pages/UserDetails";
@@ -77,10 +24,14 @@ import ThankYou from "./pages/ThankYou";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
+// Root URL ka redirect session se decide hota hai; App.css shared buttons aur errors style karta hai.
 import { isAuthenticated } from "./services/auth";
 
 import "./styles/App.css";
 
+// index.js App render karta hai. /login aur /signup public hain;
+// /user-details, /welcome aur /thank-you ProtectedRoute ke andar hain.
+// / session ke hisaab se details ya login par, aur unknown URLs / par redirect hote hain.
 function App() {
   return (
     <BrowserRouter>
@@ -132,6 +83,7 @@ function App() {
   );
 }
 
+// index.js is default export ko poori application ke root component ki tarah use karta hai.
 export default App;
 
 

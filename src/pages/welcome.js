@@ -1,94 +1,9 @@
+// Protected /welcome dashboard profile, API statistics, search aur users table dikhata hai.
+// Neeche commented-out purana dashboard example active code nahi hai.
 // Ye Welcome page hai.
 // useEffect page load hone par API call karta hai.
 // Axios se JSONPlaceholder users fetch hote hain.
 // Data table mein display hota hai aur loading/error handle hota hai.
-
-// import React, { useEffect, useState } from "react";
-// import { useNavigate } from "react-router-dom";
-// import { getUsers } from "../services/api";
-
-// function Welcome() {
-//   const navigate = useNavigate();
-
-//   const [users, setUsers] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [error, setError] = useState("");
-
-//   const userDetails = JSON.parse(
-//     localStorage.getItem("userDetails") || "{}"
-//   );
-
-//   useEffect(() => {
-//     const fetchUsers = async () => {
-//       try {
-//         const data = await getUsers();
-//         setUsers(data);
-//       } catch (err) {
-//         setError("Unable to fetch users. Please try again.");
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchUsers();
-//   }, []);
-
-//   return (
-//     <div className="welcome-container">
-//       <div className="welcome-header">
-//         <div>
-//           <h1>Welcome, {userDetails.name || "User"}!</h1>
-//           <p>Here are the users fetched from the API.</p>
-//         </div>
-//       </div>
-
-//       <div className="table-card">
-//         <h2>User Information</h2>
-
-//         {loading && <p>Loading users...</p>}
-
-//         {error && <p className="error">{error}</p>}
-
-//         {!loading && !error && (
-//           <div className="table-wrapper">
-//             <table>
-//               <thead>
-//                 <tr>
-//                   <th>ID</th>
-//                   <th>Name</th>
-//                   <th>Email</th>
-//                   <th>Phone</th>
-//                   <th>Company</th>
-//                 </tr>
-//               </thead>
-
-//               <tbody>
-//                 {users.map((user) => (
-//                   <tr key={user.id}>
-//                     <td>{user.id}</td>
-//                     <td>{user.name}</td>
-//                     <td>{user.email}</td>
-//                     <td>{user.phone}</td>
-//                     <td>{user.company.name}</td>
-//                   </tr>
-//                 ))}
-//               </tbody>
-//             </table>
-//           </div>
-//         )}
-
-//         <button
-//           className="continue-button"
-//           onClick={() => navigate("/thank-you")}
-//         >
-//           Continue
-//         </button>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default Welcome;
 
 
 /*
@@ -97,22 +12,46 @@
   Search, sorting aur user information table display karta hai.
 */
 
+// React hooks state, API effect aur filtered list sambhalte hain; useNavigate route badalta hai.
+// Navbar child hai, API service external users laati hai, auth service local profile sambhalti hai.
+// Dashboard.css navbar, profile, cards, table aur responsive layout style karta hai.
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { fetchUsers } from "../services/api";
+import { DEPARTMENTS, getCurrentProfile, saveCurrentProfile } from "../services/auth";
 import "../styles/Dashboard.css";
 
+// App ProtectedRoute ke through Welcome render karta hai; Complete Journey /thank-you kholta hai.
 function Welcome() {
   const navigate = useNavigate();
 
+  // API data/loading/error aur table search/sort ki values alag state mein rehti hain.
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("asc");
+  // Profile localStorage se pehli render par milti hai; draft unsaved edits aur profileError feedback rakhta hai.
+  const [profile, setProfile] = useState(() => getCurrentProfile());
+  const [draft, setDraft] = useState(null);
+  const [profileError, setProfileError] = useState("");
+
+  // Submit par auth helper validation aur persistence karta hai; success par profile aur Navbar turant update hote hain.
+  // Error aaye to draft bana rehta hai; Cancel draft hata kar purani saved profile dikhata hai.
+  const saveProfile = (event) => {
+    event.preventDefault();
+    try {
+      setProfile(saveCurrentProfile(draft));
+      setDraft(null);
+      setProfileError("");
+    } catch (err) {
+      setProfileError(err.message || "Unable to save your profile. Please try again.");
+    }
+  };
 
   // Component load hone par API call karna
+  // useEffect mount par API call karta hai; loading aur error states table feedback control karte hain.
   useEffect(() => {
     const loadUsers = async () => {
       try {
@@ -132,6 +71,7 @@ function Welcome() {
   }, []);
 
   // Search aur sorting ke basis par data filter karna
+  // useMemo sirf users, search ya sortOrder badalne par name/email/company filter aur name sort dobara karta hai.
   const filteredUsers = useMemo(() => {
     return users
       .filter((user) => {
@@ -151,6 +91,7 @@ function Welcome() {
   }, [users, search, sortOrder]);
 
   // Unique companies aur cities count karna
+  // Set API users ki unique companies aur cities gin kar stats cards ko numbers deta hai.
   const totalCompanies = new Set(
     users.map((user) => user.company.name)
   ).size;
@@ -159,9 +100,11 @@ function Welcome() {
     users.map((user) => user.address.city)
   ).size;
 
+  // Navbar ko profile name prop milta hai; edit form email read-only aur existing custom department preserve karta hai.
+  // Neeche table filtered API data se banti hai, profile data se nahi; retry page reload karta hai.
   return (
     <div className="dashboard-page">
-      <Navbar />
+      <Navbar userName={profile?.name} />
 
       <main className="dashboard-content">
         <div className="dashboard-heading">
@@ -178,6 +121,69 @@ function Welcome() {
             Complete Journey →
           </button>
         </div>
+
+        <section className="profile-card" aria-labelledby="profile-title">
+          <div className="profile-heading">
+            <div>
+              <h2 id="profile-title">My Profile</h2>
+              <p>Your personal information</p>
+            </div>
+            {!draft && (
+              <button className="profile-edit-btn" type="button" onClick={() => {
+                setProfileError("");
+                setDraft(profile || { name: "", email: "", phone: "", department: "" });
+              }}>
+                Edit Profile
+              </button>
+            )}
+          </div>
+
+          {draft ? (
+            <form onSubmit={saveProfile}>
+              <div className="profile-grid profile-form">
+                <label>Full Name
+                  <input name="name" value={draft.name} required
+                    onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                </label>
+                <label>Email Address
+                  <input type="email" value={draft.email} readOnly />
+                </label>
+                <label>Mobile Number
+                  <input name="phone" type="tel" inputMode="numeric" maxLength={10}
+                    value={draft.phone} required
+                    onChange={(e) => setDraft({ ...draft, phone: e.target.value })} />
+                </label>
+                <label>Department
+                  <select name="department" value={draft.department} required
+                    onChange={(e) => setDraft({ ...draft, department: e.target.value })}>
+                    <option value="">Select Department</option>
+                    {profile?.department && !DEPARTMENTS.includes(profile.department) && (
+                      <option value={profile.department}>{profile.department}</option>
+                    )}
+                    {DEPARTMENTS.map((department) => (
+                      <option key={department} value={department}>{department}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              {profileError && <p className="error-message" role="alert">{profileError}</p>}
+              <div className="profile-actions">
+                <button className="primary-btn" type="submit">Save Changes</button>
+                <button className="profile-edit-btn" type="button" onClick={() => {
+                  setDraft(null);
+                  setProfileError("");
+                }}>Cancel</button>
+              </div>
+            </form>
+          ) : (
+            <dl className="profile-grid">
+              <div><dt>Full Name</dt><dd>{profile?.name || "Not provided"}</dd></div>
+              <div><dt>Email Address</dt><dd>{profile?.email || "Not provided"}</dd></div>
+              <div><dt>Mobile Number</dt><dd>{profile?.phone || "Not provided"}</dd></div>
+              <div><dt>Department</dt><dd>{profile?.department || "Not provided"}</dd></div>
+            </dl>
+          )}
+        </section>
 
         <div className="stats-grid">
           <div className="stat-card">
@@ -293,4 +299,5 @@ function Welcome() {
   );
 }
 
+// App is default export ko protected /welcome dashboard route ke liye use karta hai.
 export default Welcome;

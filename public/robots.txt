@@ -1,3 +1,4 @@
+# Ye crawler configuration public assets se serve hoti hai; sab user agents ke liye koi path disallow nahi hai.
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow:

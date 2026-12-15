@@ -1,4 +1,4 @@
-
+<!-- Ye HTML shell browser ko milta hai; src/index.js isi ke root div mein React app render karta hai. -->
 <!-- Ye React application ka main HTML page hai.
      React isi page ke root div ke andar poori application render karta hai. -->
 
@@ -6,10 +6,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Viewport responsive layout ko device width ke hisaab se scale karta hai. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Frontend Task</title>
   </head>
   <body>
+    <!-- JavaScript band ho to fallback message dikhega; root React tree ka mount point hai. -->
     <noscript>Please enable JavaScript to run this application.</noscript>
     <div id="root"></div>
   </body>

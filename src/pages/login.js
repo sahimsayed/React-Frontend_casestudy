@@ -1,78 +1,8 @@
-
+// Public /login page: demo credentials verify karke user ko profile details tak le jata hai.
+// Neeche commented-out purana login example active implementation nahi hai.
 // Ye Login page hai.
 // User email aur password enter karega.
 // Basic validation ke baad demo login successful hoga.
-
-// import React, { useState } from "react";
-// import { useNavigate } from "react-router-dom";
-
-// function Login() {
-//   const navigate = useNavigate();
-
-//   const [email, setEmail] = useState("");
-//   const [password, setPassword] = useState("");
-//   const [error, setError] = useState("");
-
-//   const handleLogin = (e) => {
-//     e.preventDefault();
-
-//     if (!email.trim() || !password.trim()) {
-//       setError("Please enter email and password.");
-//       return;
-//     }
-
-//     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-//     if (!emailPattern.test(email)) {
-//       setError("Please enter a valid email address.");
-//       return;
-//     }
-
-//     if (password.length < 6) {
-//       setError("Password must contain at least 6 characters.");
-//       return;
-//     }
-
-//     localStorage.setItem("isLoggedIn", "true");
-//     localStorage.setItem("userEmail", email);
-
-//     setError("");
-//     navigate("/user-details");
-//   };
-
-//   return (
-//     <div className="page-container">
-//       <div className="form-card">
-//         <h1>Welcome Back</h1>
-//         <p className="subtitle">Login to continue</p>
-
-//         <form onSubmit={handleLogin}>
-//           <label>Email Address</label>
-//           <input
-//             type="email"
-//             placeholder="Enter your email"
-//             value={email}
-//             onChange={(e) => setEmail(e.target.value)}
-//           />
-
-//           <label>Password</label>
-//           <input
-//             type="password"
-//             placeholder="Enter your password"
-//             value={password}
-//             onChange={(e) => setPassword(e.target.value)}
-//           />
-
-//           {error && <p className="error">{error}</p>}
-
-//           <button type="submit">Login</button>
-//         </form>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default Login;
 
 /*
 Ye login page hai.
@@ -80,19 +10,25 @@ Ye login page hai.
   Credentials correct hone par User Details page open hoga.
 */
 
+// React/useState form state, Link aur useNavigate routing, loginUser session verification ke liye hain.
+// PasswordInput reusable child field hai aur Auth.css form ka look deta hai.
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/auth";
 import PasswordInput from "../components/PasswordInput";
 import "../styles/Auth.css";
 
+// App /login par Login render karta hai; PasswordInput ko value aur onChange props milte hain.
 function Login() {
   const navigate = useNavigate();
 
+  // useState typed credentials aur login error ko render ke beech sambhalta hai.
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  // Submit par email trim karke auth service se check karte hain; success par /user-details khulta hai.
+  // Failure par service ka message state mein aata hai aur form ke upar dikhta hai.
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
@@ -154,4 +90,5 @@ function Login() {
   );
 }
 
+// App is default export ko public /login route ke liye use karta hai.
 export default Login;

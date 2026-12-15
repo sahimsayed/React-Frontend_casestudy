@@ -1,52 +1,27 @@
-
+// Protected /thank-you page journey completion dikhata hai aur logout ka option deta hai.
+// Neeche commented-out purana example active logout flow nahi hai.
 // Ye Thank You page hai.
 // Welcome page se Continue button click hone par ye page open hota hai.
 // Logout button user ka login session clear karta hai.
 
-// import React from "react";
-// import { useNavigate } from "react-router-dom";
-
-// function ThankYou() {
-//   const navigate = useNavigate();
-
-//   const handleLogout = () => {
-//     localStorage.removeItem("isLoggedIn");
-//     localStorage.removeItem("userEmail");
-//     localStorage.removeItem("userDetails");
-
-//     navigate("/");
-//   };
-
-//   return (
-//     <div className="page-container">
-//       <div className="form-card success-card">
-//         <div className="success-icon">✓</div>
-//         <h1>Thank You!</h1>
-//         <p className="subtitle">
-//           Your process has been completed successfully.
-//         </p>
-
-//         <button onClick={handleLogout}>Logout</button>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default ThankYou;
 
 /*
  Ye final success page hai.
   User ki journey complete hone par thank you message show karta hai.
 */
 
+// React JSX ke liye, useNavigate redirect ke liye, logoutUser session clear karne ke liye hai.
+// Auth.css success card aur button ki styling deta hai.
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../services/auth";
 import "../styles/Auth.css";
 
+// Welcome ka Complete Journey button /thank-you kholta hai; App ProtectedRoute se access check karta hai.
 function ThankYou() {
   const navigate = useNavigate();
 
+  // Session hata kar /login par bhejte hain; account aur profile localStorage mein rehte hain.
   const handleLogout = () => {
     logoutUser();
     navigate("/login");
@@ -79,4 +54,5 @@ function ThankYou() {
   );
 }
 
+// App is default export ko protected /thank-you route par render karta hai.
 export default ThankYou;

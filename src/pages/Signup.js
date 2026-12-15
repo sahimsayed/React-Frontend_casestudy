@@ -1,3 +1,4 @@
+// Public /signup page naya demo account banata hai aur successful signup ke baad login karta hai.
 /*
  Naye users ke registration ka page.
   Name, email, password aur confirm password validate honge.
@@ -5,6 +6,8 @@
   hona compulsory hai.
 */
 
+// React/useState form sambhalte hain; Link/useNavigate routes handle karte hain.
+// auth helpers account aur session banate hain; PasswordInput child aur Auth.css styling dete hain.
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -14,9 +17,11 @@ import {
 import PasswordInput from "../components/PasswordInput";
 import "../styles/Auth.css";
 
+// App /signup par ye component dikhata hai; dono PasswordInput fields parent ki form state use karte hain.
 function Signup() {
   const navigate = useNavigate();
 
+  // form input values aur error validation feedback ko useState mein rakhta hai.
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -26,6 +31,7 @@ function Signup() {
 
   const [error, setError] = useState("");
 
+  // Input ke name se sirf us field ki value update hoti hai; baaki form values rehti hain.
   const updateField = (e) => {
     setForm({
       ...form,
@@ -44,6 +50,8 @@ function Signup() {
     );
   };
 
+  // Submit par password rules aur confirmation check hote hain, phir account register hota hai.
+  // Registration ke baad demo login successful ho to /user-details par navigate hota hai.
   const handleSignup = async (e) => {
     e.preventDefault();
     setError("");
@@ -85,6 +93,7 @@ function Signup() {
     navigate("/user-details");
   };
 
+  // Ye live rule list form ke neeche valid/invalid status dikhane ke kaam aati hai.
   const passwordRules = [
     ["8 characters minimum", form.password.length >= 8],
     ["One uppercase letter (A-Z)", /[A-Z]/.test(form.password)],
@@ -180,4 +189,5 @@ function Signup() {
   );
 }
 
+// App is default export ko public /signup route par render karta hai.
 export default Signup;

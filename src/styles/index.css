@@ -1,28 +1,7 @@
-
+/* index.js ye global stylesheet load karta hai: reset, body typography aur base element styles. */
 /* Ye global CSS file hai.
    Ismein poori application ke common styles,
    background, font aur default spacing define ki gayi hai. */
-/* 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f3f6fb;
-  color: #243047;
-}
-
-button,
-input {
-  font-family: inherit;
-}
-
-button {
-  cursor: pointer;
-} */
 
 * {
   margin: 0;
@@ -30,6 +9,7 @@ button {
   box-sizing: border-box;
 }
 
+/* Body ki minimum width aur theme app ki sabhi routes par apply hoti hai. */
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #f5f7fb;
@@ -37,6 +17,7 @@ body {
   min-width: 320px;
 }
 
+/* Form controls inherited font use karte hain aur button pointer se clickable dikhta hai. */
 button,
 input,
 select {
@@ -56,6 +37,7 @@ select {
   outline: none;
 }
 
+/* React root ko kam se kam poori viewport height milti hai. */
 #root {
   min-height: 100vh;
 }
